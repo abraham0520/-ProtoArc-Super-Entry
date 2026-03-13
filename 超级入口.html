@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProtoArc | 会员超级入口 - 5大核心枢纽</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. Design Tokens & Variables --- */
+        :root {
+            /* ProtoArc Brand Colors */
+            --pa-orange: #E3A331; 
+            --pa-orange-hover: #D29225;
+            --pa-black: #000000; 
+            --pa-white: #FFFFFF; 
+            --pa-text-primary: #1D1D1F; 
+            --pa-text-secondary: #86868B; 
+            
+            /* Glassmorphism System */
+            --bg-body: #F5F5F7; 
+            --bg-glass: rgba(255, 255, 255, 0.65); 
+            --bg-glass-hover: rgba(255, 255, 255, 0.85);
+            --blur-strength: 25px;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.4);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+            --glass-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.12);
+            
+            /* Layout */
+            --card-radius: 28px; 
+            --grid-gap: 24px;
+            --container-width: 1200px;
+        }
+
+        /* --- 2. Global Reset --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Source Sans Pro", -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--pa-text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; color: inherit; transition: color 0.2s; }
+        ul { list-style: none; }
+
+        /* --- 3. Navigation --- */
+      .nav-glass {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+      .nav-content {
+            width: 100%;
+            max-width: var(--container-width);
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+      .logo { font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 8px; }
+      .logo::before {
+            content: ''; width: 24px; height: 24px; background: var(--pa-black);
+            border-radius: 50% 50% 50% 0; display: block;
+        }
+
+        /* --- 4. Hero Dashboard Header --- */
+      .hero-dashboard {
+            margin-top: 100px; margin-bottom: 40px; text-align: center;
+        }
+      .hero-title {
+            font-size: 56px; font-weight: 700; letter-spacing: -1.5px;
+            background: linear-gradient(135deg, #1D1D1F 0%, #434344 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+      .hero-subtitle { font-size: 22px; color: var(--pa-text-secondary); font-weight: 300; }
+
+        /* --- 5. Bento Grid Layout (The 5 Pages) --- */
+      .bento-container {
+            max-width: var(--container-width);
+            margin: 0 auto 80px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); 
+            grid-auto-rows: 240px; /* 固定基础行高 */
+            gap: var(--grid-gap);
+        }
+
+      .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(var(--blur-strength));
+            border: var(--glass-border);
+            border-radius: var(--card-radius);
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: var(--glass-shadow);
+        }
+      .glass-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            background: var(--bg-glass-hover);
+            box-shadow: var(--glass-shadow-hover);
+            z-index: 10;
+        }
+
+        /* Card Typography */
+      .card-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--pa-text-secondary); margin-bottom: 8px; }
+      .card-title { font-size: 28px; font-weight: 700; line-height: 1.1; margin-bottom: 24px; letter-spacing: -0.5px; }
+       
+       /* Sub-menu List Style */
+      .feature-list { display: flex; flex-direction: column; gap: 12px; }
+      .feature-list li a {
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 16px; font-weight: 600; color: var(--pa-text-primary);
+            padding: 12px 16px; background: rgba(0,0,0,0.03); border-radius: 12px;
+            transition: background 0.2s, color 0.2s;
+        }
+      .feature-list li a:hover { background: var(--pa-orange); color: #fff; }
+       
+       /* Status Badges */
+      .badge { font-size: 10px; padding: 2px 8px; border-radius: 100px; margin-left: auto; margin-right: 8px; font-weight: 700;}
+      .badge-live { background: #E8F5E9; color: #2E7D32; }
+      .badge-plan { background: #F5F5F7; color: var(--pa-text-secondary); border: 1px solid #ddd; }
+
+        /* --- Specific Tile Spans --- */
+        /* 1. 个人中心 (2x2) */
+      .tile-member { grid-column: span 2; grid-row: span 2; background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%); }
+      .points-display { font-size: 48px; font-weight: 700; color: var(--pa-orange); margin-bottom: 8px; line-height: 1; }
+      .tier-progress { width: 100%; height: 6px; background: #eee; border-radius: 3px; margin: 16px 0 24px; overflow: hidden; }
+      .tier-progress-bar { width: 65%; height: 100%; background: var(--pa-orange); }
+
+        /* 2. 品牌活动 (2x1) */
+      .tile-brand { grid-column: span 2; grid-row: span 1; display: flex; flex-direction: row; gap: 24px; }
+      .tile-brand.content { flex: 1; }
+      .tile-brand.visual { width: 140px; border-radius: 16px; background: url('https://placehold.co/300x400/1D1D1F/FFF?text=Campaign') center/cover; }
+
+        /* 3. UGC ProtoSpace (1x1) */
+      .tile-ugc { grid-column: span 1; grid-row: span 1; background: #1D1D1F; color: white; }
+      .tile-ugc.card-title,.tile-ugc.card-tag { color: white; }
+      .tile-ugc.feature-list li a { color: white; background: rgba(255,255,255,0.1); }
+      .tile-ugc.feature-list li a:hover { background: var(--pa-white); color: var(--pa-black); }
+
+        /* 4. 用研页面 (1x1) */
+      .tile-research { grid-column: span 1; grid-row: span 1; background: #F0F4F8; }
+
+        /* 5. 客服页面 (4x1 Bottom Banner) */
+      .tile-support { grid-column: span 4; grid-row: span 1; display: flex; flex-direction: row; justify-content: space-between; align-items: center; }
+      .tile-support.feature-list { flex-direction: row; flex: 1; justify-content: flex-end; gap: 16px; }
+      .tile-support.feature-list li a { min-width: 200px; justify-content: center; }
+
+        /* --- Responsive Breakpoints --- */
+        @media (max-width: 1024px) {
+          .bento-container { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; }
+          .tile-support { grid-column: span 2; flex-direction: column; align-items: flex-start; }
+          .tile-support.feature-list { flex-direction: column; width: 100%; margin-top: 24px; }
+        }
+        @media (max-width: 768px) {
+          .bento-container { grid-template-columns: 1fr; }
+          .tile-member,.tile-brand,.tile-support,.tile-ugc,.tile-research { grid-column: span 1; grid-row: auto; }
+          .tile-brand { flex-direction: column; }
+          .tile-brand.visual { width: 100%; height: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-glass">
+        <div class="nav-content">
+            <a href="#" class="logo">ProtoArc</a>
+            <div style="font-size: 14px; font-weight: 600;">Super Entry</div>
+        </div>
+    </nav>
+
+    <header class="hero-dashboard">
+        <h1 class="hero-title">Welcome Home.</h1>
+        <p class="hero-subtitle">选择进入您的专属空间，探索特权、参与共创或获取支持。</p>
+    </header>
+
+    <main class="bento-container">
+        
+        <div class="glass-card tile-member">
+            <div class="card-tag">Dashboard</div>
+            <div class="card-title">个人中心 (会员)</div>
+            
+            <div>
+                <div style="font-size: 14px; color: var(--pa-text-secondary); font-weight: 600;">当前积分</div>
+                <div class="points-display">2,450 <span style="font-size: 20px; color: var(--pa-text-primary);">ProtoPoints</span></div>
+                <div style="font-size: 14px; font-weight: 600;">Level: <span style="color: var(--pa-orange);">Life Designer</span></div>
+                <div class="tier-progress"><div class="tier-progress-bar"></div></div>
+            </div>
+
+            <ul class="feature-list" style="margin-top: auto;">
+                <li><a href="#">积分明细查看 <span>→</span></a></li>
+                <li><a href="#">兑换礼物 (商城) <span>→</span></a></li>
+                <li><a href="#">可兑换礼品预告 <span class="badge badge-plan">规划中</span> <span>→</span></a></li>
+                <li><a href="#">会员规则与等级说明 <span>→</span></a></li>
+            </ul>
+        </div>
+
+        <div class="glass-card tile-brand">
+            <div class="content">
+                <div class="card-tag">Campaigns</div>
+                <div class="card-title">品牌活动</div>
+                <ul class="feature-list">
+                    <li><a href="#">KOC/KOL 合作申请 <span class="badge badge-live">已上线</span></a></li>
+                    <li><a href="#">新品预售活动 </a></li>
+                    <li><a href="#">老品专属促销 </a></li>
+                    <li><a href="#">转盘 Giveaway <span class="badge badge-plan">规划中</span></a></li>
+                </ul>
+            </div>
+            <div class="visual"></div>
+        </div>
+
+        <div class="glass-card tile-ugc">
+            <div class="card-tag">Community</div>
+            <div class="card-title">ProtoSpace<br>UGC 空间</div>
+            <ul class="feature-list" style="margin-top: auto;">
+                <li><a href="https://www.protoarc.com/pages/protospace" target="_blank">分享至社媒赚积分 <span>→</span></a></li>
+                <li><a href="#">分享至平台赚积分 <span>→</span></a></li>
+                <li><a href="#">素材授权赚积分 <span>→</span></a></li>
+            </ul>
+            <div style="margin-top: 16px; font-size: 12px; color: rgba(255,255,255,0.5);">✓ 核心功能已上线</div>
+        </div>
+
+        <div class="glass-card tile-research">
+            <div class="card-tag">ProtoLab</div>
+            <div class="card-title">用户调研<br>与产品共创</div>
+            <ul class="feature-list" style="margin-top: auto;">
+                <li><a href="#">参与当前共创项目 <span>→</span></a></li>
+                <li><a href="#">报名深度用户访谈 <span>→</span></a></li>
+                <li><a href="#">完成问卷赚取积分 <span>→</span></a></li>
+                <li><a href="#">订阅未来共创邀请 <span class="badge badge-plan">规划中</span></a></li>
+            </ul>
+        </div>
+
+        <div class="glass-card tile-support">
+            <div>
+                <div class="card-tag">Support</div>
+                <div class="card-title" style="margin-bottom: 0;">客户服务中心</div>
+                <p style="color: var(--pa-text-secondary); margin-top: 8px;">获取驱动、激活质保与专属技术支持。</p>
+            </div>
+            <ul class="feature-list">
+                <li><a href="#">驱动与软件下载 <span>→</span></a></li>
+                <li><a href="#">激活 / 延长质保 <span>→</span></a></li>
+                <li><a href="#">说明书 / 教学视频 <span class="badge badge-plan">规划中</span> <span>→</span></a></li>
+            </ul>
+        </div>
+
+    </main>
+
+</body>
+</html>
